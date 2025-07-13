@@ -17,21 +17,21 @@ df_mean_acts = pd.DataFrame.from_records(
 )
 df_mean_acts["run"] = run
 df_mean_acts["alpha"] = alpha
-df_mean_acts.to_csv(f"output_mean_acts_{run}_{alpha}.csv", index=False)
+df_mean_acts.to_csv(f"output_mean_acts_{run}_{alpha}.csv", index=True,index_label="day")
 
 df_median_acts = pd.DataFrame.from_records(
     [ {map_names(k): v for k, v in e.items()} for e in df["median_activations"] ]
 )
 df_median_acts["run"] = run
 df_median_acts["alpha"] = alpha
-df_median_acts.to_csv(f"output_median_acts_{run}_{alpha}.csv", index=False)
+df_median_acts.to_csv(f"output_median_acts_{run}_{alpha}.csv", index=True,index_label="day")
 
 df_sd_acts = pd.DataFrame.from_records(
     [ {map_names(k): v for k, v in e.items()} for e in df["sd_activations"] ]
 )
 df_sd_acts["run"] = run
 df_sd_acts["alpha"] = alpha
-df_sd_acts.to_csv(f"output_sd_acts_{run}_{alpha}.csv", index=False)
+df_sd_acts.to_csv(f"output_sd_acts_{run}_{alpha}.csv", index=True,index_label="day")
 
 df_behaviours = pd.read_json("behaviours.json")
 
@@ -43,4 +43,4 @@ df_n_performers = pd.DataFrame.from_records(
 )
 df_n_performers["run"] = run
 df_n_performers["alpha"] = alpha
-df_n_performers.to_csv(f"output_n_performers_{run}_{alpha}.csv", index=False)
+df_n_performers.to_csv(f"output_n_performers_{run}_{alpha}.csv", index=True,index_label="day")
